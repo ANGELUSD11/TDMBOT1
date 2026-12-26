@@ -101,19 +101,21 @@ class YouTubeNotifierCog(commands.Cog):
                                     
                                     channel = self.bot.get_channel(self.notify_channel_id)
                                     if channel:
+                                        msg = None
                                         if live_status == "live":
-                                            msg = (f"@everyone 🔴 **¡ALERTA DE DIRECTO!** 🔴\n\n"
+                                            msg = (f"🔴 **¡ALERTA DE DIRECTO!** 🔴\n\n"
                                                    f"¡Dejen lo que estén haciendo! Angelus11 acaba de prender stream. "
                                                    f"Si no entras ahora, te vas a perder el chisme en vivo.\n\n"
                                                    f"**{title}**\nhttps://www.youtube.com/watch?v={video_id}")
                                         elif live_status == "none":
                                             # Es un video normal (o un VOD, pero como no estaba en la lista, es un video real)
-                                            msg = (f"@everyone 🍿 **¡NUEVO VIDEO RECIÉN SALIDO DEL HORNO!** 🍿\n\n"
+                                            msg = (f"🍿 **¡NUEVO VIDEO RECIÉN SALIDO DEL HORNO!** 🍿\n\n"
                                                    f"La espera ha terminado. Angelus11 acaba de bendecirnos con contenido fresco. "
                                                    f"Ve a darle amor, deja tu like y no te olvides de comentar.\n\n"
                                                    f"**{title}**\nhttps://www.youtube.com/watch?v={video_id}")
                                             
-                                        await channel.send(msg)
+                                        if msg:
+                                            await channel.send(msg, allowed_mentions=discord.AllowedMentions(everyone=False))
                                         
                     elif not self.notified_videos:
                         # Primera ejecucin, solo guardar el ID sin notificar
